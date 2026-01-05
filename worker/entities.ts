@@ -1,5 +1,5 @@
 import { IndexedEntity } from "./core-utils";
-import type { Portfolio, Transaction, PortfolioAsset, TransactionType } from "@shared/types";
+import type { Portfolio, Transaction, PortfolioAsset, TransactionType, AssetType } from "@shared/types";
 export class PortfolioEntity extends IndexedEntity<Portfolio> {
   static readonly entityName = "portfolio";
   static readonly indexName = "portfolios";
@@ -15,15 +15,17 @@ export class PortfolioEntity extends IndexedEntity<Portfolio> {
       cashBalance: 5200.50,
       transactions: [],
       holdings: [
-        { symbol: 'AAPL', name: 'Apple Inc.', totalQuantity: 10, averageBuyPrice: 150.0, currentPrice: 189.45, change24h: 1.2 },
-        { symbol: 'MSFT', name: 'Microsoft', totalQuantity: 5, averageBuyPrice: 310.0, currentPrice: 415.10, change24h: 0.8 }
+        { symbol: 'AAPL', name: 'Apple Inc.', type: 'Stock', totalQuantity: 10, averageBuyPrice: 150.0, currentPrice: 189.45, change24h: 1.2 },
+        { symbol: 'MSFT', name: 'Microsoft', type: 'Stock', totalQuantity: 5, averageBuyPrice: 310.0, currentPrice: 415.10, change24h: 0.8 },
+        { symbol: 'BTC', name: 'Bitcoin', type: 'Crypto', totalQuantity: 0.05, averageBuyPrice: 42000, currentPrice: 64200.12, change24h: 3.1 }
       ]
     }
   ];
-  async addTransaction(txData: Omit<Transaction, 'id' | 'timestamp'>): Promise<Portfolio> {
+  async addTransaction(txData: Omit<Transaction, 'id' | 'timestamp'> & { assetType?: AssetType }): Promise<Portfolio> {
     return this.mutate(state => {
+      const { assetType, ...txBase } = txData;
       const tx: Transaction = {
-        ...txData,
+        ...txBase,
         id: crypto.randomUUID(),
         timestamp: Date.now()
       };
@@ -47,10 +49,11 @@ export class PortfolioEntity extends IndexedEntity<Portfolio> {
         } else {
           holdings.push({
             symbol: tx.symbol,
-            name: tx.symbol, // In a real app, fetch name from a market API
+            name: tx.symbol,
+            type: assetType || 'Stock',
             totalQuantity: tx.quantity,
             averageBuyPrice: tx.price,
-            currentPrice: tx.price, // Mock current price as buy price initially
+            currentPrice: tx.price,
             change24h: 0
           });
         }
@@ -60,7 +63,7 @@ export class PortfolioEntity extends IndexedEntity<Portfolio> {
         }
         const asset = holdings[assetIndex];
         const newQty = asset.totalQuantity - tx.quantity;
-        if (newQty === 0) {
+        if (newQty <= 0) {
           holdings.splice(assetIndex, 1);
         } else {
           holdings[assetIndex] = { ...asset, totalQuantity: newQty };
@@ -75,7 +78,6 @@ export class PortfolioEntity extends IndexedEntity<Portfolio> {
     });
   }
   async getHistory(range: string) {
-    // Simulated historical data based on current portfolio value
     const points = range === '1D' ? 24 : range === '1W' ? 7 : 30;
     const state = await this.getState();
     const invested = state.holdings.reduce((acc, h) => acc + (h.totalQuantity * h.currentPrice), 0);

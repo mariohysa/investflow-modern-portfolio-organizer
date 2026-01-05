@@ -30,21 +30,22 @@ export function HomePage() {
     <AppLayout>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-8 md:py-10 lg:py-12 space-y-12">
-          <header className="flex justify-between items-start">
+          <header className="flex flex-col sm:flex-row justify-between items-start gap-6">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
+              className="w-full sm:w-auto"
             >
-              <PortfolioSummary 
+              <PortfolioSummary
                 totalWealth={totalWealth}
                 invested={invested}
                 cash={cash}
-                dayChange={124.30} // Static mock for now
+                dayChange={124.30}
                 dayChangePercent={0.81}
               />
             </motion.div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <AddTransactionDialog />
               <ThemeToggle className="static" />
             </div>
@@ -66,7 +67,7 @@ export function HomePage() {
           </motion.section>
         </div>
       </div>
-      <Toaster richColors closeButton />
+      <Toaster richColors closeButton position="top-right" />
     </AppLayout>
   );
 }

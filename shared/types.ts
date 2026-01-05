@@ -3,6 +3,7 @@ export interface ApiResponse<T = unknown> {
   data?: T;
   error?: string;
 }
+export type AssetType = 'Stock' | 'ETF' | 'Crypto';
 export type TransactionType = 'BUY' | 'SELL';
 export interface Transaction {
   id: string;
@@ -15,6 +16,7 @@ export interface Transaction {
 export interface PortfolioAsset {
   symbol: string;
   name: string;
+  type: AssetType;
   totalQuantity: number;
   averageBuyPrice: number;
   currentPrice: number;
@@ -30,10 +32,8 @@ export interface PortfolioHistoryPoint {
   time: number;
   value: number;
 }
-export interface PortfolioSummaryData {
-  totalWealth: number;
-  invested: number;
-  cash: number;
-  dayChange: number;
-  dayChangePercent: number;
+export interface AllocationPoint {
+  name: string;
+  value: number;
+  color: string;
 }

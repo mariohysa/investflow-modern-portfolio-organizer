@@ -1,4 +1,5 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { LayoutDashboard, TrendingUp, BarChart3, History, Settings, HelpCircle, Briefcase } from "lucide-react";
 import {
   Sidebar,
@@ -12,6 +13,7 @@ import {
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
 export function AppSidebar(): JSX.Element {
+  const location = useLocation();
   return (
     <Sidebar className="border-r border-border/50">
       <SidebarHeader className="p-6">
@@ -27,35 +29,27 @@ export function AppSidebar(): JSX.Element {
           <SidebarGroupLabel className="px-3 text-[10px] uppercase tracking-widest font-bold text-muted-foreground/60 mb-2">Main Menu</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive tooltip="Dashboard">
-                <a href="/" className="flex items-center gap-3 h-11">
-                  <LayoutDashboard className="size-5" /> 
+              <SidebarMenuButton asChild isActive={location.pathname === "/"} tooltip="Overview">
+                <Link to="/" className="flex items-center gap-3 h-11">
+                  <LayoutDashboard className="size-5" />
                   <span className="font-semibold">Overview</span>
-                </a>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Investments">
-                <a href="#" className="flex items-center gap-3 h-11">
-                  <Briefcase className="size-5" /> 
-                  <span className="font-semibold">Portfolio</span>
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Analytics">
-                <a href="#" className="flex items-center gap-3 h-11">
-                  <BarChart3 className="size-5" /> 
+              <SidebarMenuButton asChild isActive={location.pathname === "/analytics"} tooltip="Analytics">
+                <Link to="/analytics" className="flex items-center gap-3 h-11">
+                  <BarChart3 className="size-5" />
                   <span className="font-semibold">Analytics</span>
-                </a>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Activity">
-                <a href="#" className="flex items-center gap-3 h-11">
-                  <History className="size-5" /> 
+              <SidebarMenuButton asChild isActive={location.pathname === "/activity"} tooltip="Activity">
+                <Link to="/activity" className="flex items-center gap-3 h-11">
+                  <History className="size-5" />
                   <span className="font-semibold">Activity</span>
-                </a>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -65,18 +59,18 @@ export function AppSidebar(): JSX.Element {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip="Settings">
-                <a href="#" className="flex items-center gap-3 h-11">
-                  <Settings className="size-5" /> 
+                <button className="flex items-center gap-3 h-11 w-full text-left">
+                  <Settings className="size-5" />
                   <span className="font-semibold">Settings</span>
-                </a>
+                </button>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip="Support">
-                <a href="#" className="flex items-center gap-3 h-11">
-                  <HelpCircle className="size-5" /> 
+                <button className="flex items-center gap-3 h-11 w-full text-left">
+                  <HelpCircle className="size-5" />
                   <span className="font-semibold">Support</span>
-                </a>
+                </button>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
