@@ -3,22 +3,37 @@ export interface ApiResponse<T = unknown> {
   data?: T;
   error?: string;
 }
-
-// Minimal real-world chat example types (shared by frontend and worker)
-export interface User {
+export type TransactionType = 'BUY' | 'SELL';
+export interface Transaction {
   id: string;
+  symbol: string;
+  type: TransactionType;
+  quantity: number;
+  price: number;
+  timestamp: number;
+}
+export interface PortfolioAsset {
+  symbol: string;
   name: string;
+  totalQuantity: number;
+  averageBuyPrice: number;
+  currentPrice: number;
+  change24h: number;
 }
-
-export interface Chat {
+export interface Portfolio {
   id: string;
-  title: string;
+  cashBalance: number;
+  holdings: PortfolioAsset[];
+  transactions: Transaction[];
 }
-
-export interface ChatMessage {
-  id: string;
-  chatId: string;
-  userId: string;
-  text: string;
-  ts: number; // epoch millis
+export interface PortfolioHistoryPoint {
+  time: number;
+  value: number;
+}
+export interface PortfolioSummaryData {
+  totalWealth: number;
+  invested: number;
+  cash: number;
+  dayChange: number;
+  dayChangePercent: number;
 }
