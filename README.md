@@ -104,7 +104,7 @@ Seed data (users/chats) auto-loads on first API call.
 
 Deploy to Cloudflare Workers in one click:
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mariohysa/investflow-modern-portfolio-organizer)
 
 **Manual Deployment**:
 
